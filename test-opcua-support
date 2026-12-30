@@ -39,7 +39,7 @@ for v in ${EPICS_VERSIONS}; do
 
     # Run the IOC
     cd opcuaExampleIoc/iocBoot/iocS7-1500
-    echo -e "opcuaShow *\nexit" | ../../bin/linux-x86_64/opcuaIoc st.cmd
+    printf "opcuaShow *\nexit\n" | ../../bin/linux-x86_64/opcuaIoc st.cmd
     if [ $? -ne 0 ]; then
         RESULT=1
     fi
