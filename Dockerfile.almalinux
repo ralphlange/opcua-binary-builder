@@ -36,7 +36,10 @@ ADD ${SDK_TAR} .
 ADD buildSdk.patch .
 
 # only build static; apply the build script patch
-RUN cd sdk; patch < ../buildSdk.patch; ./buildSdk.sh -cRelease -j2
+# libxml2 2.12+ (RHEL 10) returns a const pointer from xmlGetLastError()
+RUN cd sdk; patch < ../buildSdk.patch; \
+    sed -i 's/xmlErrorPtr pError/const xmlError *pError/' src/uabase/xmlparser/xmldocument.cpp; \
+    ./buildSdk.sh -cRelease -j2
 
 ADD build-epics-modules build-opcua-support example2static.patch HOW_TO.md test-opcua-support .
 ADD distribSup distribSup
