@@ -10,6 +10,7 @@ include $(TOP)/configure/CONFIG
 DBD += opcua.dbd
 DBD += devOpcua.dbd
 DBD += opcuaItemRecord.dbd
+DBD += opcuaMethodRecord.dbd
 DBD += menuDefAction.dbd
 
 CFG += CONFIG_OPCUA
