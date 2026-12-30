@@ -24,6 +24,14 @@ ENV OPCUA_VERSION="0.12.0" WORKDIR=/build \
 LABEL maintainer="Ralph Lange" \
       org.opencontainers.image.authors="ralph.lange@gmx.de"
 
+# Debian 11 is end-of-life: use the archive (without the "-updates" suite)
+RUN case "${RELEASE}" in 11) \
+      sed -i -e 's/deb\.debian\.org/archive.debian.org/g' \
+             -e 's/security\.debian\.org/archive.debian.org/g' \
+             -e '/-updates /d' /etc/apt/sources.list; \
+      echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive ;; \
+    esac
+
 RUN export DEBIAN_FRONTEND=noninteractive \
  && apt-get update \
  && if [ "$USE_CRYPTO" = "YES" ]; then LIBSSL=libssl-dev; fi \
